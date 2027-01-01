@@ -1,0 +1,12 @@
+{
+  "name": "be-hoc-nhan-chia",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Bé Học Nhân Chia — ứng dụng học toán tiểu học chạy hoàn toàn trong trình duyệt.",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/tailwind.css -o build/tailwind.css --minify && node scripts/inline-css.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

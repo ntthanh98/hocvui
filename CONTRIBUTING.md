@@ -22,3 +22,21 @@ Cảm ơn bạn đã quan tâm và muốn cải thiện **Bé Học Nhân Chia**
 - Giữ giao diện **đơn giản, chữ to, thân thiện với trẻ tiểu học**.
 - Không dùng `alert()`, `confirm()` hoặc `prompt()` — luôn dùng hộp thoại ngay trong trang.
 - Mọi dữ liệu lưu trữ dùng `localStorage` phải bọc trong `try/catch` và kiểm tra dữ liệu đầu vào.
+- Không thêm lại `<script>`/`<link>` trỏ ra CDN: ứng dụng phải chạy được khi không có mạng.
+
+## Kiểm thử & build CSS
+
+Chạy bộ kiểm thử end-to-end trước khi gửi Pull Request (cần Python 3.10+ và Node.js 18+ để kiểm tra cú pháp JS tĩnh):
+
+```bash
+pip install playwright
+python -m playwright install chromium
+python tests/test_hocvui.py
+```
+
+Khi thêm/đổi class Tailwind trong `index.html`, biên dịch lại CSS đã nhúng sẵn:
+
+```bash
+npm install
+npm run build:css
+```

@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+build
+scripts
+src
+tests
+tailwind.config.js
+package.json
+package-lock.json
+*.md

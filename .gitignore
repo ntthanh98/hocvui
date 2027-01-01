@@ -1,0 +1,13 @@
+# Hệ điều hành / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python (kiểm thử)
+__pycache__/
+*.pyc
+
+# Node (build CSS Tailwind)
+node_modules/
+build/

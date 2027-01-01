@@ -45,32 +45,58 @@ Tải mã nguồn về và mở trực tiếp file `index.html` bằng trình du
 
 ## ⚙️ Cấu hình mở khóa thú cưng
 
-Trong `index.html`, biến `PET_UNLOCK_STARS` hiện đang đặt là **`0`** để thuận tiện kiểm thử (test). Khi đưa vào sử dụng chính thức cho bé, bạn có thể đổi lại thành **`10`**:
+Trong `index.html`, biến `PET_UNLOCK_STARS` mặc định là **`10`** — bé cần tích lũy đủ 10 sao để mở khóa khu vườn thú cưng. Khi muốn thử nghiệm nhanh mà không cần học, bạn có thể đổi tạm thành **`0`**:
 
 ```js
-const PET_UNLOCK_STARS = 10;
+const PET_UNLOCK_STARS = 0; // thử nghiệm: mở khóa thú cưng ngay
 ```
 
 ## 📁 Cấu trúc thư mục
 
 ```text
-be-hoc-nhan-chia/
-├── index.html                        # Toàn bộ ứng dụng (HTML + Tailwind CDN + JS)
+hocvui/
+├── index.html                        # Toàn bộ ứng dụng (HTML + CSS Tailwind & canvas-confetti nhúng sẵn + JS)
 ├── README.md                         # Tài liệu hướng dẫn sử dụng & triển khai
 ├── CONTRIBUTING.md                   # Hướng dẫn đóng góp & mở rộng tính năng
 ├── CHANGELOG.md                      # Lịch sử phiên bản
 ├── LICENSE                           # Giấy phép MIT
-├── .gitignore                        # Bỏ qua file tạm hệ thống / IDE
+├── package.json                      # Lệnh build lại CSS Tailwind (không bắt buộc để chạy app)
+├── package-lock.json                 # Khóa phiên bản Tailwind cho build CSS
+├── tailwind.config.js                # Cấu hình Tailwind CSS (quét class trong index.html)
+├── src/
+│   └── tailwind.css                  # Nguồn CSS Tailwind (@tailwind base / components / utilities)
+├── scripts/
+│   └── inline-css.mjs                # Nhúng CSS đã build vào index.html
+├── tests/
+│   └── test_hocvui.py                # Bộ kiểm thử E2E bằng Playwright
+├── .gitignore                        # Bỏ qua file tạm hệ thống / IDE / build
 └── .github/
     └── workflows/
         └── deploy-pages.yml          # Tự động deploy lên GitHub Pages
 ```
 
+## 🧪 Kiểm thử
+
+Ứng dụng có bộ kiểm thử end-to-end (Playwright) bao phủ màn hình chào mừng, học bảng, khóa/mở lộ trình, quiz, micro, cộng trừ 3 chữ số, thú cưng, đặt lại dữ liệu và accessibility. Cần **Python 3.10+**, **Node.js 18+** (để kiểm tra cú pháp JavaScript tĩnh) và Playwright:
+
+```bash
+pip install playwright
+python -m playwright install chromium
+python tests/test_hocvui.py
+```
+
+Khi sửa/thêm class Tailwind trong `index.html`, hãy biên dịch lại CSS nhúng sẵn (không dùng CDN, cần Node.js 18+):
+
+```bash
+npm install
+npm run build:css
+```
+
 ## 🛠️ Công nghệ sử dụng
 
-- HTML5, CSS3 & Vanilla JavaScript (1 file độc lập `index.html`)
-- [Tailwind CSS](https://tailwindcss.com/) (CDN)
-- [canvas-confetti](https://github.com/catdad/canvas-confetti) (CDN)
+- HTML5, CSS3 & Vanilla JavaScript (1 file độc lập `index.html`, chạy được khi không có mạng)
+- [Tailwind CSS 3.4.17](https://tailwindcss.com/) (biên dịch sẵn và nhúng trong `index.html`, không phụ thuộc CDN)
+- [canvas-confetti 1.9.3](https://github.com/catdad/canvas-confetti) (nhúng sẵn, giấy phép ISC)
 - Web Audio API, Web Speech API (`speechSynthesis` & `SpeechRecognition`) và `localStorage`
 
 ## 🗺️ Lộ trình nâng cấp tiếp theo
